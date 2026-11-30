@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converdino · WhatsApp assistant for North Coast agencies and clinics</title>
+<meta name="description" content="Converdino answers your WhatsApp inquiries instantly, in English and Spanish, in your business's name. Free 30-day pilot on the North Coast of the Dominican Republic.">
+<style>
+  :root{
+    --green:#25D366; --green-dark:#128C4A; --ink:#14201a; --muted:#56635c;
+    --bg:#ffffff; --soft:#f3f8f5; --line:#e2ebe6; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
+  .brand .dot{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-size:16px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:none;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+  .lang button.on{background:var(--ink);color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#06301a;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;transition:background .15s}
+  .btn:hover{background:#1ebe5b}
+  .btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+  .btn svg{width:20px;height:20px}
+  .hero{padding:80px 0 64px;background:linear-gradient(180deg,var(--soft),#fff)}
+  .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.02em;max-width:780px}
+  .hero p.lead{font-size:20px;color:var(--muted);max-width:640px;margin:22px 0 32px}
+  .ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .tag{display:inline-block;background:#dff7e8;color:var(--green-dark);font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:20px}
+  section{padding:72px 0}
+  h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;letter-spacing:-.01em;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff}
+  .card .n{width:36px;height:36px;border-radius:50%;background:var(--green);color:#06301a;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:16px}
+  .soft{background:var(--soft)}
+  .tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:#fff;margin-bottom:28px}
+  .tabs button{border:0;background:none;font:inherit;font-weight:600;padding:9px 20px;border-radius:999px;cursor:pointer;color:var(--muted)}
+  .tabs button.on{background:var(--green);color:#06301a}
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+  @media(max-width:820px){.split{grid-template-columns:1fr}}
+  ul.check{list-style:none}
+  ul.check li{padding-left:32px;position:relative;margin-bottom:14px}
+  ul.check li:before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306301a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+  .chat{background:#e6ddd4;border-radius:var(--radius);padding:18px;font-size:15px;border:1px solid var(--line)}
+  .chat .label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7a6a5a;margin-bottom:12px}
+  .msg{max-width:85%;padding:9px 12px;border-radius:10px;margin-bottom:8px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .msg.in{background:#fff;border-top-left-radius:2px}
+  .msg.out{background:#d9fdd3;margin-left:auto;border-top-right-radius:2px}
+  .msg small{display:block;text-align:right;color:#8a968f;font-size:11px;margin-top:2px}
+  .pilot{border:2px solid var(--green);border-radius:20px;padding:40px;background:#fff}
+  .pilot .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin:28px 0 32px}
+  .pilot h4{font-size:16px;margin-bottom:6px}
+  .pilot p{color:var(--muted);font-size:16px}
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  details summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  details summary:after{content:"+";font-size:22px;line-height:1;color:var(--green-dark)}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--muted);margin-top:10px}
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:15px}
+  footer .f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  [data-lang]{display:none}
+  html[lang="en"] [data-lang="en"], html[lang="es"] [data-lang="es"]{display:revert}
+  [data-seg]{display:none}
+  body.seg-agency [data-seg="agency"], body.seg-clinic [data-seg="clinic"]{display:revert}
+</style>
+</head>
+<body class="seg-agency">
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://converdino.com"><span class="dot" aria-hidden="true">✓</span>Converdino</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag" data-lang="en">North Coast pilot · 3 spots · free for 30 days</span>
+      <span class="tag" data-lang="es">Piloto Costa Norte · 3 plazas · gratis 30 días</span>
+
+      <h1 data-lang="en">Your WhatsApp answers in seconds. Even at 11 pm on a Sunday.</h1>
+      <h1 data-lang="es">Su WhatsApp responde en segundos. Incluso un domingo a las 11 de la noche.</h1>
+
+      <p class="lead" data-lang="en">Converdino is a WhatsApp assistant that replies to your inquiries instantly in English and Spanish, in your business's name, and hands every serious lead to your team.</p>
+      <p class="lead" data-lang="es">Converdino es un asistente de WhatsApp que responde al instante en español e inglés, en nombre de su negocio, y pasa cada contacto serio a su equipo.</p>
+
+      <div class="ctas">
+        <a class="btn" href="https://wa.me/18299758857?text=Hi%2C%20I%27m%20interested%20in%20the%20Converdino%20pilot" data-wa>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+          <span data-lang="en">Chat with us on WhatsApp</span><span data-lang="es">Escríbanos por WhatsApp</span>
+        </a>
+        <a class="btn ghost" href="#pilot"><span data-lang="en">How the pilot works</span><span data-lang="es">Cómo funciona el piloto</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM / STEPS -->
+  <section>
+    <div class="wrap">
+      <h2 data-lang="en">Most inquiries arrive when your office is closed</h2>
+      <h2 data-lang="es">La mayoría de las consultas llegan cuando la oficina está cerrada</h2>
+      <p class="sub" data-lang="en">Buyers and patients from the US, Canada and Europe write in their evening, which is often late at night or on weekends here. Whoever answers first usually gets the client.</p>
+      <p class="sub" data-lang="es">Compradores y pacientes de EE. UU., Canadá y Europa escriben en su tarde, que aquí suele ser de noche o en fin de semana. Quien responde primero normalmente se queda con el cliente.</p>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="n">1</div>
+          <h3 data-lang="en">Instant reply</h3><h3 data-lang="es">Respuesta inmediata</h3>
+          <p data-lang="en">Every WhatsApp message gets an answer within seconds, 24/7, in the client's language.</p>
+          <p data-lang="es">Cada mensaje de WhatsApp recibe respuesta en segundos, 24/7, en el idioma del cliente.</p>
+        </div>
+        <div class="card">
+          <div class="n">2</div>
+          <h3 data-lang="en">The right questions</h3><h3 data-lang="es">Las preguntas correctas</h3>
+          <p data-lang="en">It asks what you would ask, using only your information: your listings, your prices, your rules.</p>
+          <p data-lang="es">Pregunta lo que usted preguntaría, usando solo su información: sus propiedades, sus precios, sus reglas.</p>
+        </div>
+        <div class="card">
+          <div class="n">3</div>
+          <h3 data-lang="en">Handover to your team</h3><h3 data-lang="es">Traspaso a su equipo</h3>
+          <p data-lang="en">Serious leads are booked for a call or visit and passed to you with a short summary. You stay in control.</p>
+          <p data-lang="es">Los contactos serios se agendan para una llamada o visita y le llegan con un resumen breve. Usted mantiene el control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENTS -->
+  <section class="soft">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button type="button" data-set-seg="agency"><span data-lang="en">Real estate agencies</span><span data-lang="es">Inmobiliarias</span></button>
+        <button type="button" data-set-seg="clinic"><span data-lang="en">Dental clinics</span><span data-lang="es">Clínicas dentales</span></button>
+      </div>
+
+      <div class="split">
+        <div>
+          <div data-seg="agency">
+            <h2 data-lang="en">For real estate agencies</h2><h2 data-lang="es">Para inmobiliarias</h2>
+            <ul class="check" data-lang="en">
+              <li>Asks for budget, area, property type and timeline</li>
+              <li>Sends matching listings from your website or inventory</li>
+              <li>Books a viewing or a video call with your agent</li>
+              <li>Hands the lead to the right agent with a short summary</li>
+            </ul>
+            <ul class="check" data-lang="es">
+              <li>Pregunta por presupuesto, zona, tipo de propiedad y plazo</li>
+              <li>Envía propiedades adecuadas de su web o inventario</li>
+              <li>Agenda una visita o videollamada con su agente</li>
+              <li>Pasa el contacto al agente correcto con un resumen breve</li>
+            </ul>
+          </div>
+          <div data-seg="clinic">
+            <h2 data-lang="en">For dental clinics</h2><h2 data-lang="es">Para clínicas dentales</h2>
+            <ul class="check" data-lang="en">
+              <li>Receives photos, X-rays and treatment plans from abroad</li>
+              <li>Sends written quotes based on your fixed price list</li>
+              <li>Books appointments and sends reminders</li>
+              <li>Never gives diagnoses: medical questions go to the dentist</li>
+            </ul>
+            <ul class="check" data-lang="es">
+              <li>Recibe fotos, radiografías y planes de tratamiento del exterior</li>
+              <li>Envía presupuestos por escrito según su lista de precios</li>
+              <li>Agenda citas y envía recordatorios</li>
+              <li>Nunca da diagnósticos: las preguntas médicas pasan al doctor</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chat" aria-label="Example conversation">
+          <div class="label" data-lang="en">Example conversation</div>
+          <div class="label" data-lang="es">Conversación de ejemplo</div>
+          <div data-seg="agency">
+            <div data-lang="en">
+              <div class="msg in">Hi, is the 2-bedroom condo in Cabarete still available?<small>23:14</small></div>
+              <div class="msg out">Hi! Yes, it's available. To send you the best options: what's your budget, and is this for living or renting out?<small>23:14</small></div>
+              <div class="msg in">Around 250k, mostly rental.<small>23:15</small></div>
+              <div class="msg out">Great. Here are 3 condos near the beach in that range with rental history. Would you like a video tour with our agent tomorrow at 10 or 3?<small>23:15</small></div>
+            </div>
+            <div data-lang="es">
+              <div class="msg in">Hola, ¿sigue disponible el apartamento de 2 habitaciones en Cabarete?<small>23:14</small></div>
+              <div class="msg out">¡Hola! Sí, está disponible. Para enviarle las mejores opciones: ¿cuál es su presupuesto y es para vivir o para alquilar?<small>23:14</small></div>
+              <div class="msg in">Unos 250 mil, sobre todo para alquilar.<small>23:15</small></div>
+              <div class="msg out">Perfecto. Le envío 3 apartamentos cerca de la playa en ese rango con historial de alquiler. ¿Le gustaría un recorrido por video con nuestro agente mañana a las 10 o a las 3?<small>23:15</small></div>
+            </div>
+          </div>
+          <div data-seg="clinic">
+            <div data-lang="en">
+              <div class="msg in">Hi, I need 2 implants. My dentist in Florida quoted 9,000 USD. Can you check?<small>22:40</small></div>
+              <div class="msg out">Hello! Please send a photo of the quote and your latest X-ray. The doctor reviews it and you'll get a written quote from our price list.<small>22:40</small></div>
+              <div class="msg in">[photo] [X-ray]<small>22:42</small></div>
+              <div class="msg out">Thank you, received. Your quote follows after the doctor's review tomorrow morning. When are you planning to travel?<small>22:42</small></div>
+            </div>
+            <div data-lang="es">
+              <div class="msg in">Hola, necesito 2 implantes. En Nueva York me cotizaron 9,000 dólares. ¿Me pueden ayudar?<small>22:40</small></div>
+              <div class="msg out">¡Hola! Envíenos una foto de la cotización y su radiografía más reciente. El doctor la revisa y le enviamos un presupuesto por escrito según nuestra lista de precios.<small>22:40</small></div>
+              <div class="msg in">[foto] [radiografía]<small>22:42</small></div>
+              <div class="msg out">Gracias, recibido. Su presupuesto llega mañana por la mañana tras la revisión del doctor. ¿Para cuándo piensa viajar?<small>22:42</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT -->
+  <section id="pilot">
+    <div class="wrap">
+      <div class="pilot">
+        <h2 data-lang="en">The pilot: 30 days, free, no commitment</h2>
+        <h2 data-lang="es">El piloto: 30 días, gratis, sin compromiso</h2>
+        <p class="sub" style="margin-bottom:0" data-lang="en">We're starting with 3 businesses on the North Coast: Puerto Plata, Sosúa, Cabarete and Santiago.</p>
+        <p class="sub" style="margin-bottom:0" data-lang="es">Empezamos con 3 negocios de la Costa Norte: Puerto Plata, Sosúa, Cabarete y Santiago.</p>
+        <div class="row">
+          <div>
+            <h4 data-lang="en">Week 1: setup</h4><h4 data-lang="es">Semana 1: configuración</h4>
+            <p data-lang="en">A 30-minute call. You share your listings or price list, office hours and FAQs. We set up the assistant on your WhatsApp Business number.</p>
+            <p data-lang="es">Una llamada de 30 minutos. Usted comparte sus propiedades o lista de precios, horario y preguntas frecuentes. Configuramos el asistente en su número de WhatsApp Business.</p>
+          </div>
+          <div>
+            <h4 data-lang="en">Weeks 2–4: live</h4><h4 data-lang="es">Semanas 2–4: en vivo</h4>
+            <p data-lang="en">The assistant answers real inquiries. You see every conversation and can take over at any time.</p>
+            <p data-lang="es">El asistente responde consultas reales. Usted ve cada conversación y puede intervenir en cualquier momento.</p>
+          </div>
+          <div>
+            <h4 data-lang="en">Day 30: your decision</h4><h4 data-lang="es">Día 30: usted decide</h4>
+            <p data-lang="en">You get a report: inquiries answered, leads handed over, response times. Continue on a monthly plan, or stop with no cost.</p>
+            <p data-lang="es">Recibe un informe: consultas respondidas, contactos entregados, tiempos de respuesta. Continúa con un plan mensual o termina sin costo.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://wa.me/18299758857?text=Hi%2C%20I%27m%20interested%20in%20the%20Converdino%20pilot" data-wa>
+          <span data-lang="en">Apply for a pilot spot</span><span data-lang="es">Solicitar una plaza en el piloto</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="soft">
+    <div class="wrap" style="max-width:780px">
+      <h2 data-lang="en">Questions</h2><h2 data-lang="es">Preguntas</h2>
+
+      <details>
+        <summary><span data-lang="en">Does it use my own WhatsApp number?</span><span data-lang="es">¿Usa mi propio número de WhatsApp?</span></summary>
+        <p data-lang="en">Yes. The assistant answers on your WhatsApp Business number, in your business's name. Clients talk to your company, not to us.</p>
+        <p data-lang="es">Sí. El asistente responde en su número de WhatsApp Business, en nombre de su negocio. Los clientes hablan con su empresa, no con nosotros.</p>
+      </details>
+      <details>
+        <summary><span data-lang="en">What if a client wants to talk to a person?</span><span data-lang="es">¿Y si el cliente quiere hablar con una persona?</span></summary>
+        <p data-lang="en">The conversation is passed to your team right away. You can also take over any chat yourself at any moment.</p>
+        <p data-lang="es">La conversación pasa a su equipo de inmediato. Usted también puede tomar cualquier chat en cualquier momento.</p>
+      </details>
+      <details>
+        <summary><span data-lang="en">Will it make up prices or promises?</span><span data-lang="es">¿Puede inventar precios o promesas?</span></summary>
+        <p data-lang="en">It only uses the information you give us: listings, price list, rules. If it doesn't know an answer, it says so and hands the question to your team.</p>
+        <p data-lang="es">Solo usa la información que usted nos da: propiedades, lista de precios, reglas. Si no sabe una respuesta, lo dice y pasa la pregunta a su equipo.</p>
+      </details>
+      <details>
+        <summary><span data-lang="en">What about privacy?</span><span data-lang="es">¿Y la privacidad?</span></summary>
+        <p data-lang="en">Client data is used only to answer and hand over inquiries for your business. We handle it in line with Dominican data protection law (Ley 172-13) and never sell or share it.</p>
+        <p data-lang="es">Los datos de los clientes se usan solo para responder y entregar consultas a su negocio. Los tratamos conforme a la Ley 172-13 de protección de datos y nunca los vendemos ni compartimos.</p>
+      </details>
+      <details>
+        <summary><span data-lang="en">What does it cost after the pilot?</span><span data-lang="es">¿Cuánto cuesta después del piloto?</span></summary>
+        <p data-lang="en">A fixed monthly plan, agreed with you before the pilot ends. No setup fee, cancel monthly.</p>
+        <p data-lang="es">Un plan mensual fijo que acordamos con usted antes de terminar el piloto. Sin costo de instalación, cancelación mensual.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap f">
+    <div><strong>Converdino</strong> · Puerto Plata, República Dominicana</div>
+    <div>
+      <a href="https://wa.me/18299758857" data-wa>WhatsApp +1 829-975-8857</a> ·
+      <a href="mailto:azajic@sw-tech.net">azajic@sw-tech.net</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement, body=document.body;
+  var waText={en:"Hi, I'm interested in the Converdino pilot",es:"Hola, me interesa el piloto de Converdino"};
+  function setLang(l){
+    html.lang=l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-set-lang')===l)});
+    document.querySelectorAll('a[data-wa]').forEach(function(a){
+      if(a.href.indexOf('?text=')>-1){a.href='https://wa.me/18299758857?text='+encodeURIComponent(waText[l])}
+    });
+    try{localStorage.setItem('cv-lang',l)}catch(e){}
+  }
+  function setSeg(s){
+    body.classList.remove('seg-agency','seg-clinic'); body.classList.add('seg-'+s);
+    document.querySelectorAll('[data-set-seg]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-set-seg')===s)});
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set-lang'))})});
+  document.querySelectorAll('[data-set-seg]').forEach(function(b){b.addEventListener('click',function(){setSeg(b.getAttribute('data-set-seg'))})});
+  var p=new URLSearchParams(location.search), stored=null;
+  try{stored=localStorage.getItem('cv-lang')}catch(e){}
+  var lang=p.get('lang')||stored||((navigator.language||'en').slice(0,2)==='es'?'es':'en');
+  setLang(lang==='es'?'es':'en');
+  setSeg(p.get('for')==='clinic'?'clinic':'agency');
+})();
+</script>
+</body>
+</html>
