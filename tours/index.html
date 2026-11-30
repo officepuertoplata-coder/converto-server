@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converdino for tours and attractions · 24/7 AI sales assistant on WhatsApp and your website</title>
+<meta name="description" content="Converdino answers guests 24/7 on WhatsApp and your website chat, in their language, and turns inquiries into booked tours.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#25D366;--gd:#128C4A;--deep:#0F6B3B;--ink:#0E3B24;--mut:#46594e;--soft:#F1F8F3;--mint:#E2F6E9;--line:#dce9e1;--warm:#FF8A3D;--warmbg:#FFF3EA;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
+h1,h2,h3,.sg{font-family:"Space Grotesk",Inter,sans-serif}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:flex-end;text-decoration:none}
+.logo b{font:700 23px/1 "Space Grotesk",sans-serif;letter-spacing:-.3px;margin:0 0 3px -17px}
+.logo b span{color:#1DAA52}
+.nav{display:flex;align-items:center;gap:20px}
+.nav a.l{font-size:15px;text-decoration:none;color:var(--mut)}
+.nav a.l:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer;color:var(--mut)}
+.lang button.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--g);color:#06301a;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;border:0;font-size:17px;transition:transform .15s,background .15s}
+.btn:hover{background:#1ebe5b;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn.light{background:#fff;color:var(--ink)}
+.btn svg{width:20px;height:20px}
+/* hero */
+.hero{padding:64px 0 72px;background:radial-gradient(1200px 500px at 85% 20%,#dff5e7 0%,rgba(223,245,231,0) 60%),#fff}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
+.eyebrow .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--deep);font-size:13px;letter-spacing:0}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.07;letter-spacing:-.02em;margin:16px 0 0;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gd)}
+.hero p.lead{font-size:19px;color:var(--mut);margin:20px 0 28px;max-width:560px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.stage{position:relative;height:540px}
+.stage .disc{position:absolute;right:0;top:40px;width:440px;height:440px;border-radius:50%;background:var(--mint)}
+.stage .perch{position:absolute;left:8px;top:2px;z-index:3;filter:drop-shadow(0 10px 18px rgba(14,59,36,.18))}
+.phone{position:absolute;right:30px;top:120px;width:330px;background:#fff;border-radius:30px;box-shadow:0 30px 60px -20px rgba(14,59,36,.35),0 0 0 8px #0E3B24;overflow:hidden;z-index:2}
+.phone .ph{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px;padding-left:118px}
+.phone .ph small{display:block;opacity:.8;font-size:12px}
+.phone .pb{background:#e9e1d8;padding:14px 12px 16px;min-height:290px}
+.float{position:absolute;z-index:4;background:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 14px 30px -12px rgba(14,59,36,.35);display:flex;align-items:center;gap:8px}
+.float i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px #d9f7e4}
+.float.f1{right:0;top:96px}.float.f2{left:0;bottom:6px}
+.msg{max-width:86%;padding:8px 11px;border-radius:10px;margin-bottom:8px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06);font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(6px);animation:pop .4s forwards}
+.msg.out{background:#d9fdd3;margin-left:auto}
+.msg small{display:block;text-align:right;color:#86938b;font-size:10.5px}
+.typing{display:inline-flex;gap:4px;background:#fff;border-radius:10px;padding:10px 12px;opacity:0;animation:pop .4s forwards}
+.typing b{width:7px;height:7px;border-radius:50%;background:#9bb3a6;animation:blink 1.2s infinite}
+.typing b:nth-child(2){animation-delay:.2s}.typing b:nth-child(3){animation-delay:.4s}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+/* promise band */
+.band{background:var(--ink);color:#fff;padding:34px 0}
+.band .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.band .it{display:flex;gap:16px;align-items:center}
+.band .big{font:700 32px/1 "Space Grotesk",sans-serif;color:var(--g);white-space:nowrap;flex:none}
+.band p{color:#cfe9da;font-size:15.5px;line-height:1.45}
+/* sections */
+section{padding:88px 0}
+.soft{background:var(--soft)}
+.shead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.015em;margin-top:12px;text-wrap:balance}
+.sub{color:var(--mut);font-size:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card h3{font-size:20px;margin:14px 0 8px;line-height:1.25}
+.card p{color:var(--mut);font-size:16px}
+.icard{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -28px rgba(14,59,36,.35)}
+.icard .art{display:flex;align-items:center;justify-content:center;height:220px;background:linear-gradient(160deg,#EAF8EF,#D5F2E0)}
+.pain .icard .art{background:linear-gradient(160deg,#FFF4EC,#FFE3D0)}
+.icard .art svg{filter:drop-shadow(0 10px 14px rgba(14,59,36,.16))}
+.icard .tx{padding:24px 26px 28px}
+.icard h3{font-size:21px;line-height:1.25;margin-bottom:8px}
+.icard p{color:var(--mut);font-size:16px}
+.pain .icard h3{color:var(--ink)}
+.pain .tag{display:inline-block;background:var(--warmbg);color:#B4501A;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.steps:before{content:"";position:absolute;left:8%;right:8%;top:34px;height:3px;background:repeating-linear-gradient(90deg,var(--g) 0 14px,transparent 14px 24px)}
+.step{position:relative;text-align:center;padding:0 10px}
+.step .num{width:70px;height:70px;border-radius:50%;background:var(--g);color:#06301a;font:700 28px/70px "Space Grotesk",sans-serif;margin:0 auto 18px;box-shadow:0 0 0 8px var(--soft)}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--mut);font-size:16px}
+/* example */
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.exbox{background:var(--mint);border-radius:28px;padding:32px;position:relative}
+.exbox .chat{background:#e9e1d8;border-radius:18px;padding:16px;box-shadow:0 20px 40px -20px rgba(14,59,36,.35)}
+.exbox .top{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:600;font-size:14px}
+.exbox .top small{display:block;font-weight:500;color:#6b5e52;font-size:12px}
+.exlabel{position:absolute;top:-14px;left:32px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+ul.ticks{list-style:none;margin-top:24px}
+ul.ticks li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:17px}
+ul.ticks li span.v{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#06301a;display:grid;place-items:center;margin-top:1px}
+/* web options */
+.opts{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch}
+.opt{min-width:0;border-radius:24px;padding:34px;display:flex;flex-direction:column;gap:10px}
+.opt.dark{background:var(--ink);color:#fff}
+.opt.dark p{color:#cfe9da}
+.opt.light{background:#fff;border:2px solid var(--line)}
+.opt.light p{color:var(--mut)}
+.opt h3{font-size:24px;line-height:1.2}
+.opt .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.or{align-self:center;width:54px;height:54px;border-radius:50%;background:var(--mint);color:var(--deep);display:grid;place-items:center;font-weight:800}
+pre.code{background:#08281a;color:#bff2d2;border-radius:12px;padding:14px 16px;font-size:13px;overflow-x:auto;white-space:pre;margin-top:8px}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.feat{background:#fff;border-radius:var(--r);padding:24px;display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line)}
+.feat svg{flex:none}
+.feat h3{font-size:18px;margin:6px 0 4px}
+.feat p{color:var(--mut);font-size:15.5px}
+/* versus */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vcol{border-radius:24px;padding:30px}
+.vcol h3{font-size:22px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.vcol.no{background:#f4f5f4;color:#4b5650}
+.vcol.yes{background:var(--ink);color:#fff}
+.vrow{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:13px 0;border-top:1px solid rgba(0,0,0,.08);font-size:16px;align-items:start}
+.vcol.yes .vrow{border-top-color:rgba(255,255,255,.12)}
+.vrow .lab{font-weight:600;opacity:.75;font-size:14px;padding-top:1px}
+.vrow .val{display:flex;gap:10px;align-items:flex-start}
+.vcol.no .val svg{color:#c0563a;flex:none;margin-top:3px}
+.vcol.yes .val svg{color:var(--g);flex:none;margin-top:3px}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.price{border:2px solid var(--line);border-radius:24px;padding:30px;background:#fff;display:flex;flex-direction:column;gap:10px;position:relative}
+.price.main{border-color:var(--g);box-shadow:0 24px 50px -28px rgba(18,140,74,.55)}
+.price .badge{position:absolute;top:-13px;left:28px;background:var(--g);color:#06301a;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.price .amt{font:700 46px/1 "Space Grotesk",sans-serif;margin:6px 0}
+.price .amt small{font-size:17px;color:var(--mut);font-weight:500}
+.price ul{list-style:none;margin:8px 0 18px;flex:1}
+.price li{display:flex;gap:10px;margin-bottom:9px;font-size:16px}
+.price li svg{color:var(--gd);flex:none;margin-top:3px}
+.pilot{margin-top:28px;background:var(--ink);color:#fff;border-radius:24px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.pilot .t{flex:1;min-width:280px}
+.pilot h3{font-size:24px;color:var(--g);margin-bottom:6px}
+.pilot p{color:#cfe9da}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;line-height:1;color:var(--gd)}
+details[open] summary:after{content:"\2013"}
+details p{color:var(--mut);margin-top:10px;font-size:16px}
+/* final */
+.final{padding:0 0 88px}
+.fbox{background:var(--g);border-radius:32px;padding:48px;display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;color:#06301a}
+.fbox h2{margin:0 0 8px}
+.fbox p{font-size:18px;color:#0b4a27}
+.fbox .btn{background:var(--ink);color:#fff}
+footer{background:var(--ink);color:#bcd8c7;padding:40px 0;font-size:14.5px}
+footer .f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer strong{color:#fff}
+@media(max-width:900px){
+ .hgrid,.ex,.shead,.vs,.faq,.fbox{grid-template-columns:1fr}
+ .g3,.feats,.steps,.band .g{grid-template-columns:1fr}
+ .icard{flex-direction:row}.icard .art{flex:0 0 210px;height:auto;min-height:190px}.icard .art svg{width:165px;height:auto}.icard .tx{align-self:center}
+ .steps:before{display:none}
+ .opts{grid-template-columns:1fr}.or{justify-self:center}
+ .stage{height:500px;width:100%;max-width:420px;margin:0 auto}.stage .disc{width:360px;height:360px}
+ .float.f2{display:none}.phone{right:0;width:290px}.stage .perch svg{width:160px;height:auto}.stage{height:470px}.nav a.l{display:none}.fbox{padding:32px}.fbox{text-align:center}.fbox svg{margin:0 auto}
+}
+@media(max-width:560px){.icard{flex-direction:column}.icard .art{flex:none;height:200px;min-height:0}.icard .tx{min-width:0}}
+[data-lang]{display:none}
+html[lang="es"] [data-lang="es"],html[lang="en"] [data-lang="en"]{display:revert}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="https://converdino.com"><svg width="46" height="42" viewBox="0 0 260 240" role="img" aria-label="Converdino"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/></svg><b>onver<span>dino</span></b></a><nav class="nav">
+<a class="l" href="#como"><span data-lang="en">How it works</span><span data-lang="es">Cómo funciona</span></a>
+<a class="l" href="#web"><span data-lang="en">Your website</span><span data-lang="es">Su web</span></a>
+<a class="l" href="#precios"><span data-lang="en">Pricing</span><span data-lang="es">Precios</span></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="es">ES</button></div></nav></div></header><main>
+<div class="hero"><div class="wrap hgrid"><div>
+<div class="eyebrow"><span data-lang="en">For tours, excursions and attractions · North Coast DR</span><span data-lang="es">Para tours, excursiones y atracciones · Costa Norte RD</span></div>
+<h1 data-lang="en">Your <em>competent AI sales assistant</em>, 24/7 on WhatsApp and your website, turns every inquiry into a booked tour.</h1><h1 data-lang="es">Su vendedor <em>competente con IA</em>, 24/7 en WhatsApp y en su web, convierte cada consulta en un tour reservado.</h1>
+<p data-lang="en" class="lead">It answers instantly in the guest's language: prices, pickup, what to bring and free slots. Then it books the tour and sends the confirmation.</p><p data-lang="es" class="lead">Responde al instante en el idioma del huésped: precios, recogida, qué llevar y cupos libres. Luego reserva el tour y envía la confirmación.</p>
+<div class="ctas"><a class="btn" data-wa href="https://wa.me/18299758857"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span data-lang="en">Try it on WhatsApp</span><span data-lang="es">Probar por WhatsApp</span></a><a class="btn ghost" href="#precios"><span data-lang="en">See pricing</span><span data-lang="es">Ver precios</span></a></div>
+<div class="chips"><span class="chip"><i></i><span data-lang="en">WhatsApp</span><span data-lang="es">WhatsApp</span></span><span class="chip"><i></i><span data-lang="en">Website chat</span><span data-lang="es">Chat en su web</span></span><span class="chip"><i></i><span data-lang="en">English, Spanish, German, French</span><span data-lang="es">Inglés, español, alemán, francés</span></span><span class="chip"><i></i><span data-lang="en">30-day free pilot</span><span data-lang="es">Piloto 30 días gratis</span></span></div></div>
+<div class="stage" aria-label="Example"><div class="disc"></div>
+<div class="perch"><svg width="210" height="194" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 11c-2-3-5.5-4-8.5-3 2.5.5 4.5 1.8 5.5 3.5"/><path d="M12 11c2-3 5.5-4 8.5-3-2.5.5-4.5 1.8-5.5 3.5"/><path d="M12 11c-1-3.5-.5-6.5 1.5-8.5"/><path d="M8 22h8"/></g></svg></div>
+<div class="phone"><div class="ph"><div><span data-lang="en">Example Catamaran Tours</span><span data-lang="es">Tours en Catamarán Ejemplo</span><small><span data-lang="en">online · replies instantly</span><span data-lang="es">en línea · responde al instante</span></small></div></div><div class="pb">
+<div data-lang="en">
+<div class="msg in" style="animation-delay:0.4s">Hi! We arrive at Amber Cove tomorrow at 8. Is there a catamaran tour for 4 adults?<small>21:05</small></div>
+<div class="msg out" style="animation-delay:1.2s">Hi! Yes, our snorkel catamaran leaves at 9:30 and you're back at the ship by 14:00. 4 seats are still free.<small>21:05</small></div>
+<div class="msg in" style="animation-delay:2.0s">Great. Do you pick us up at the port?<small>21:06</small></div>
+<div class="typing" style="animation-delay:2.8s"><b></b><b></b><b></b></div></div>
+<div data-lang="es">
+<div class="msg in" style="animation-delay:0.4s">¡Hola! Llegamos mañana a Amber Cove a las 8. ¿Hay un tour en catamarán para 4 adultos?<small>21:05</small></div>
+<div class="msg out" style="animation-delay:1.2s">¡Hola! Sí, el catamarán con snorkel sale a las 9:30 y vuelven al barco a las 14:00. Quedan 4 cupos.<small>21:05</small></div>
+<div class="msg in" style="animation-delay:2.0s">Genial. ¿Nos recogen en el puerto?<small>21:06</small></div>
+<div class="typing" style="animation-delay:2.8s"><b></b><b></b><b></b></div></div>
+</div></div>
+<div class="float f1"><i></i><span data-lang="en">Online 24/7</span><span data-lang="es">En línea 24/7</span></div>
+<div class="float f2"><span data-lang="en">WhatsApp + web chat</span><span data-lang="es">WhatsApp + chat web</span></div>
+</div></div></div>
+<div class="band"><div class="wrap g">
+<div class="it"><div class="big"><span data-lang="en">24/7</span><span data-lang="es">24/7</span></div><p data-lang="en">Answers at night, on weekends and on holidays.</p><p data-lang="es">Responde de noche, en fin de semana y en feriados.</p></div>
+<div class="it"><div class="big"><span data-lang="en">2 channels</span><span data-lang="es">2 canales</span></div><p data-lang="en">WhatsApp and your website chat, one shared history.</p><p data-lang="es">WhatsApp y el chat de su web, con un solo historial.</p></div>
+<div class="it"><div class="big"><span data-lang="en">30 days</span><span data-lang="es">30 días</span></div><p data-lang="en">Free pilot with no commitment to start.</p><p data-lang="es">Piloto gratis y sin compromiso para empezar.</p></div>
+</div></div>
+<section id="problema" class="pain"><div class="wrap">
+<div class="shead"><div><div class="eyebrow"><span class="n">01</span><span data-lang="en">The problem</span><span data-lang="es">El problema</span></div><h2 data-lang="en">Guests decide in minutes, often while you're out on a tour</h2><h2 data-lang="es">Los huéspedes deciden en minutos, a menudo mientras usted está en un tour</h2></div><p data-lang="en" class=sub>Tourists plan the evening before, from their hotel room or the cruise ship. Whoever answers first gets the booking.</p><p data-lang="es" class=sub>Los turistas planifican la noche anterior, desde el hotel o el crucero. Quien responde primero se queda con la reserva.</p></div><div class="g3">
+<div class="icard"><div class="art"><svg width="185" height="171" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/></g></svg></div><div class="tx"><h3 data-lang="en">Questions after hours</h3><h3 data-lang="es">Preguntas fuera de horario</h3><p data-lang="en">Messages arrive at night, early in the morning or while your team is on the water. A late reply is a lost booking.</p><p data-lang="es">Los mensajes llegan de noche, temprano o mientras su equipo está en el agua. Una respuesta tardía es una reserva perdida.</p></div></div>
+<div class="icard"><div class="art"><svg width="185" height="171" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/></g></svg></div><div class="tx"><h3 data-lang="en">The same questions all day</h3><h3 data-lang="es">Las mismas preguntas todo el día</h3><p data-lang="en">Price, pickup time, what to bring, kids allowed? Your staff answers the same things again and again.</p><p data-lang="es">¿Precio, hora de recogida, qué llevar, se permiten niños? Su equipo responde lo mismo una y otra vez.</p></div></div>
+<div class="icard"><div class="art"><svg width="185" height="171" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M19 5L5 19"/></g></svg></div><div class="tx"><h3 data-lang="en">Commissions to booking platforms</h3><h3 data-lang="es">Comisiones a plataformas de reservas</h3><p data-lang="en">Online travel platforms take a cut of every booking. Guests who find you directly should book directly.</p><p data-lang="es">Las plataformas de viaje cobran una parte de cada reserva. Quien le encuentra directamente debería reservar directamente.</p></div></div>
+</div></div></section>
+<section id="como" class="soft"><div class="wrap">
+<div class="shead"><div><div class="eyebrow"><span class="n">02</span><span data-lang="en">How it works</span><span data-lang="es">Cómo funciona</span></div><h2 data-lang="en">Three steps from question to booking</h2><h2 data-lang="es">Tres pasos de la pregunta a la reserva</h2></div><p data-lang="en" class=sub>The AI assistant uses only your information: tours, prices, schedules, pickup points and rules.</p><p data-lang="es" class=sub>El vendedor con IA usa solo su información: tours, precios, horarios, puntos de recogida y reglas.</p></div><div class="steps">
+<div class="step"><div class="num">1</div><h3 data-lang="en">The guest writes</h3><h3 data-lang="es">El huésped escribe</h3><p data-lang="en">On WhatsApp or your website chat, in English, Spanish, German, French or another language.</p><p data-lang="es">Por WhatsApp o en el chat de su web, en inglés, español, alemán, francés u otro idioma.</p></div>
+<div class="step"><div class="num">2</div><h3 data-lang="en">Converdino books</h3><h3 data-lang="es">Converdino reserva</h3><p data-lang="en">Answers questions, checks the free slots, takes names, hotel or ship and number of guests.</p><p data-lang="es">Responde preguntas, revisa los cupos, toma nombres, hotel o crucero y número de personas.</p></div>
+<div class="step"><div class="num">3</div><h3 data-lang="en">Your team gets the list</h3><h3 data-lang="es">Su equipo recibe la lista</h3><p data-lang="en">Every booking with pickup details, plus a daily overview for the next day's tours.</p><p data-lang="es">Cada reserva con datos de recogida, más un resumen diario para los tours del día siguiente.</p></div>
+</div></div></section>
+<section id="ejemplo"><div class="wrap ex"><div>
+<div class="eyebrow"><span class="n">03</span><span data-lang="en">What it sounds like</span><span data-lang="es">Así suena</span></div><h2 data-lang="en">A cruise passenger at Amber Cove, 21:05</h2><h2 data-lang="es">Un pasajero de crucero en Amber Cove, 21:05</h2><p data-lang="en" class="sub" style="margin-top:14px">Cruise guests have only a few hours in port. Converdino answers in seconds and the tour is booked before they go to dinner.</p><p data-lang="es" class="sub" style="margin-top:14px">Los cruceristas tienen pocas horas en el puerto. Converdino responde en segundos y el tour queda reservado antes de la cena.</p>
+<ul class="ticks">
+<li><span class="v"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-lang="en">Instant reply, 24/7</span><span data-lang="es">Respuesta en segundos, 24/7</span></li>
+<li><span class="v"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-lang="en">In the guest's language</span><span data-lang="es">En el idioma del huésped</span></li>
+<li><span class="v"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-lang="en">Slots and bookings</span><span data-lang="es">Cupos y reservas</span></li>
+</ul></div><div class="exbox"><span class="exlabel"><span data-lang="en">Example conversation</span><span data-lang="es">Ejemplo de conversación</span></span><div class="chat">
+<div data-lang="en"><div class="top"><svg width="32" height="30" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/></svg><div>Example Catamaran Tours<small>online · replies instantly</small></div></div>
+<div class="msg in" style="animation-delay:0.3s">Hi! We arrive at Amber Cove tomorrow at 8. Is there a catamaran tour for 4 adults?<small>21:05</small></div>
+<div class="msg out" style="animation-delay:0.9s">Hi! Yes, our snorkel catamaran leaves at 9:30 and you're back at the ship by 14:00. 4 seats are still free.<small>21:05</small></div>
+<div class="msg in" style="animation-delay:1.5s">Great. Do you pick us up at the port?<small>21:06</small></div>
+<div class="msg out" style="animation-delay:2.1s">Yes, our guide waits at the port exit with a sign with our name. Bring swimwear, a towel and sunscreen.<small>21:06</small></div>
+<div class="msg in" style="animation-delay:2.7s">Perfect, book it please.<small>21:07</small></div>
+<div class="msg out" style="animation-delay:3.3s">Done! Please send the 4 names. You'll get the confirmation here right away.<small>21:07</small></div>
+</div>
+<div data-lang="es"><div class="top"><svg width="32" height="30" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/></svg><div>Tours en Catamarán Ejemplo<small>en línea · responde al instante</small></div></div>
+<div class="msg in" style="animation-delay:0.3s">¡Hola! Llegamos mañana a Amber Cove a las 8. ¿Hay un tour en catamarán para 4 adultos?<small>21:05</small></div>
+<div class="msg out" style="animation-delay:0.9s">¡Hola! Sí, el catamarán con snorkel sale a las 9:30 y vuelven al barco a las 14:00. Quedan 4 cupos.<small>21:05</small></div>
+<div class="msg in" style="animation-delay:1.5s">Genial. ¿Nos recogen en el puerto?<small>21:06</small></div>
+<div class="msg out" style="animation-delay:2.1s">Sí, nuestro guía les espera a la salida del puerto con un cartel con nuestro nombre. Traigan traje de baño, toalla y protector solar.<small>21:06</small></div>
+<div class="msg in" style="animation-delay:2.7s">Perfecto, resérvelo por favor.<small>21:07</small></div>
+<div class="msg out" style="animation-delay:3.3s">¡Listo! Envíeme los 4 nombres y recibirá la confirmación aquí mismo.<small>21:07</small></div>
+</div>
+</div></div></div></section>
+<section id="web" class="soft"><div class="wrap">
+<div class="shead"><div><div class="eyebrow"><span class="n">04</span><span data-lang="en">On your website</span><span data-lang="es">En su web</span></div><h2 data-lang="en">How does Converdino get onto your website?</h2><h2 data-lang="es">¿Cómo llega Converdino a su web?</h2></div><p data-lang="en" class=sub>Two ways. Either way, the same AI assistant handles WhatsApp and the website chat, with one history per guest.</p><p data-lang="es" class=sub>Dos caminos. En ambos, el mismo vendedor con IA atiende WhatsApp y el chat web, con un solo historial por huésped.</p></div><div class="opts">
+<div class="opt dark"><svg width="120" height="111" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#0E3B24"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#0E3B24"/><path d="M206 84q14 8 30-3" fill="none" stroke="#0E3B24" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></g></svg><div class="k"><span data-lang="en">Option A</span><span data-lang="es">Opción A</span></div><h3 data-lang="en">Plugin for your current website</h3><h3 data-lang="es">Plugin para su web actual</h3><p data-lang="en">One line of code in WordPress, Wix or your own site. A chat window and a WhatsApp button appear on every tour page. We can install it for you.</p><p data-lang="es">Una línea de código en WordPress, Wix o su propia página. Aparece una ventana de chat y un botón de WhatsApp en cada tour. Lo instalamos nosotros si lo desea.</p><pre class="code">&lt;script src="https://converdino.com/converdino-widget.js"
+        data-bot="tours"&gt;&lt;/script&gt;</pre></div>
+<div class="or"><span data-lang="en">or</span><span data-lang="es">o</span></div>
+<div class="opt light"><svg width="120" height="111" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 11c-2-3-5.5-4-8.5-3 2.5.5 4.5 1.8 5.5 3.5"/><path d="M12 11c2-3 5.5-4 8.5-3-2.5.5-4.5 1.8-5.5 3.5"/><path d="M12 11c-1-3.5-.5-6.5 1.5-8.5"/><path d="M8 22h8"/></g></svg><div class="k" style="color:var(--gd)"><span data-lang="en">Option B</span><span data-lang="es">Opción B</span> · <span data-lang="en">No site or an old one</span><span data-lang="es">Sin web o web antigua</span></div><h3 data-lang="en">Your new website with the plugin built in</h3><h3 data-lang="es">Su nueva web con el plugin incluido</h3><p data-lang="en">We build a clean website in several languages: tours, prices, photos, meeting points and contact, with Converdino built in. Priced by scope.</p><p data-lang="es">Le creamos una web clara en varios idiomas: tours, precios, fotos, puntos de encuentro y contacto, con Converdino ya integrado. Precio según el alcance.</p></div>
+</div></div></section>
+<section id="funciones"><div class="wrap">
+<div class="shead"><div><div class="eyebrow"><span class="n">05</span><span data-lang="en">Features</span><span data-lang="es">Funciones</span></div><h2 data-lang="en">Everything your AI assistant does</h2><h2 data-lang="es">Todo lo que hace su vendedor con IA</h2></div><div></div></div><div class="feats">
+<div class="icard"><div class="art"><svg width="175" height="162" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><text x="114" y="151" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44" letter-spacing="-1" fill="#0F6B3B">24/7</text></svg></div><div class="tx"><h3 data-lang="en">Instant reply, 24/7</h3><h3 data-lang="es">Respuesta en segundos, 24/7</h3><p data-lang="en">Also when your team is out on a tour.</p><p data-lang="es">También cuando su equipo está en un tour.</p></div></div>
+<div class="icard"><div class="art"><svg width="175" height="162" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></g></svg></div><div class="tx"><h3 data-lang="en">In the guest's language</h3><h3 data-lang="es">En el idioma del huésped</h3><p data-lang="en">English, Spanish, German, French and more.</p><p data-lang="es">Inglés, español, alemán, francés y más.</p></div></div>
+<div class="icard"><div class="art"><svg width="175" height="162" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-4.5"/></g></svg></div><div class="tx"><h3 data-lang="en">Slots and bookings</h3><h3 data-lang="es">Cupos y reservas</h3><p data-lang="en">Checks free places and books the tour with all guest details.</p><p data-lang="es">Revisa cupos y reserva el tour con todos los datos.</p></div></div>
+<div class="icard"><div class="art"><svg width="175" height="162" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l2 4h14l2-4H3z"/><path d="M6 17V9h12v8"/><path d="M12 9V4M9 6h6"/></g></svg></div><div class="tx"><h3 data-lang="en">Cruise and hotel pickup</h3><h3 data-lang="es">Recogida en crucero y hotel</h3><p data-lang="en">Explains meeting points and times so nobody misses the boat.</p><p data-lang="es">Explica puntos y horas de encuentro para que nadie pierda el tour.</p></div></div>
+<div class="icard"><div class="art"><svg width="175" height="162" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></div><div class="tx"><h3 data-lang="en">What to bring</h3><h3 data-lang="es">Qué llevar</h3><p data-lang="en">Clothing, age limits, weather rules: answered before they ask twice.</p><p data-lang="es">Ropa, edades, reglas por clima: respondido antes de que pregunten dos veces.</p></div></div>
+<div class="icard"><div class="art"><svg width="175" height="162" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#ffffff"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#ffffff"/><path d="M206 84q14 8 30-3" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></svg></div><div class="tx"><h3 data-lang="en">Your number, your control</h3><h3 data-lang="es">Su número, su control</h3><p data-lang="en">You see every chat and can take over anytime. Law 172-13.</p><p data-lang="es">Usted ve cada chat y puede intervenir. Ley 172-13.</p></div></div>
+</div></div></section>
+<section id="comparacion" class="soft"><div class="wrap">
+<div class="shead"><div><div class="eyebrow"><span class="n">06</span><span data-lang="en">Comparison</span><span data-lang="es">Comparación</span></div><h2 data-lang="en">Booking platform or your own channel</h2><h2 data-lang="es">Plataforma de reservas o su propio canal</h2></div><p data-lang="en" class=sub>Keep the platforms for reach. Converdino makes sure direct guests book directly with you.</p><p data-lang="es" class=sub>Mantenga las plataformas para llegar a más gente. Converdino asegura que los huéspedes directos reserven con usted.</p></div><div class="vs">
+<div class="vcol no">
+<div data-lang="en"><h3>Booking platform</h3>
+<div class="vrow"><div class="lab">Cost</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Commission on every booking</span></div></div>
+<div class="vrow"><div class="lab">Guest contact</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Stays with the platform</span></div></div>
+<div class="vrow"><div class="lab">Brand</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Guests see the platform</span></div></div>
+<div class="vrow"><div class="lab">Repeat guests</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Book again on the platform</span></div></div>
+<div class="vrow"><div class="lab">Hours</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Depends on the platform</span></div></div>
+</div>
+<div data-lang="es"><h3>Plataforma de reservas</h3>
+<div class="vrow"><div class="lab">Costo</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Comisión por cada reserva</span></div></div>
+<div class="vrow"><div class="lab">Contacto del huésped</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Queda con la plataforma</span></div></div>
+<div class="vrow"><div class="lab">Marca</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>El huésped ve la plataforma</span></div></div>
+<div class="vrow"><div class="lab">Clientes que repiten</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Reservan otra vez en la plataforma</span></div></div>
+<div class="vrow"><div class="lab">Horario</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Según la plataforma</span></div></div>
+</div>
+</div>
+<div class="vcol yes">
+<div data-lang="en"><h3><svg width="40" height="37" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#0E3B24"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#0E3B24"/><path d="M206 84q14 8 30-3" fill="none" stroke="#0E3B24" stroke-width="5.5" stroke-linecap="round"/></svg>Converdino</h3>
+<div class="vrow"><div class="lab">Cost</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Fixed monthly price</span></div></div>
+<div class="vrow"><div class="lab">Guest contact</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Stays with you</span></div></div>
+<div class="vrow"><div class="lab">Brand</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Guests talk to your company</span></div></div>
+<div class="vrow"><div class="lab">Repeat guests</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Write to you directly</span></div></div>
+<div class="vrow"><div class="lab">Hours</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>24/7 on WhatsApp and your website</span></div></div>
+</div>
+<div data-lang="es"><h3><svg width="40" height="37" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#0E3B24"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#0E3B24"/><path d="M206 84q14 8 30-3" fill="none" stroke="#0E3B24" stroke-width="5.5" stroke-linecap="round"/></svg>Converdino</h3>
+<div class="vrow"><div class="lab">Costo</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Precio mensual fijo</span></div></div>
+<div class="vrow"><div class="lab">Contacto del huésped</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Queda con usted</span></div></div>
+<div class="vrow"><div class="lab">Marca</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>El huésped habla con su empresa</span></div></div>
+<div class="vrow"><div class="lab">Clientes que repiten</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Le escriben directamente</span></div></div>
+<div class="vrow"><div class="lab">Horario</div><div class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>24/7 en WhatsApp y en su web</span></div></div>
+</div>
+</div>
+</div></div></section>
+<section id="precios"><div class="wrap">
+<div class="shead"><div><div class="eyebrow"><span class="n">07</span><span data-lang="en">Pricing</span><span data-lang="es">Precios</span></div><h2 data-lang="en">One fixed monthly price. No commission per booking.</h2><h2 data-lang="es">Un precio mensual fijo. Sin comisión por reserva.</h2></div><p data-lang="en" class=sub>Prices in USD. Cancel monthly. Normal WhatsApp fees and setup included.</p><p data-lang="es" class=sub>Precios en USD. Cancelación mensual. Tarifas normales de WhatsApp e instalación incluidas.</p></div><div class="plans">
+<div class="price main"><span class="badge"><span data-lang="en">Recommended</span><span data-lang="es">Recomendado</span></span><div class="sg" style="font-weight:700;font-size:20px"><span data-lang="en">Tour operator</span><span data-lang="es">Operador de tours</span></div><div class="amt"><span data-lang="en">199 USD <small>/ month</small></span><span data-lang="es">199 USD <small>/ mes</small></span></div><ul><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">WhatsApp and website chat</span><span data-lang="es">WhatsApp y chat en su web</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">All your tours, prices and pickup points</span><span data-lang="es">Todos sus tours, precios y puntos de recogida</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">Bookings with guest details</span><span data-lang="es">Reservas con datos del huésped</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">Daily booking overview</span><span data-lang="es">Resumen diario de reservas</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">Setup included</span><span data-lang="es">Instalación incluida</span></li></ul><a class="btn" data-wa href="https://wa.me/18299758857"><span data-lang="en">Start with the pilot</span><span data-lang="es">Empezar con el piloto</span></a></div>
+<div class="price"><div class="sg" style="font-weight:700;font-size:20px"><span data-lang="en">Website with Converdino</span><span data-lang="es">Web con Converdino</span></div><div class="amt"><span data-lang="en">On request</span><span data-lang="es">A consultar</span></div><ul><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">Website in several languages</span><span data-lang="es">Web en varios idiomas</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">Tours, photos, prices, meeting points</span><span data-lang="es">Tours, fotos, precios, puntos de encuentro</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">Converdino plugin built in</span><span data-lang="es">Plugin de Converdino integrado</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lang="en">Priced by scope</span><span data-lang="es">Precio según el alcance</span></li></ul><a class="btn ghost" data-wa href="https://wa.me/18299758857"><span data-lang="en">Request a proposal</span><span data-lang="es">Pedir propuesta</span></a></div>
+</div>
+<div class="pilot"><svg width="90" height="83" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#25D366" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#25D366"/><circle cx="190" cy="54" r="10" fill="#0E3B24"/><circle cx="193" cy="55" r="5" fill="#25D366"/><circle cx="235" cy="64" r="3" fill="#0E3B24"/><path d="M206 84q14 8 30-3" fill="none" stroke="#0E3B24" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 11c-2-3-5.5-4-8.5-3 2.5.5 4.5 1.8 5.5 3.5"/><path d="M12 11c2-3 5.5-4 8.5-3-2.5.5-4.5 1.8-5.5 3.5"/><path d="M12 11c-1-3.5-.5-6.5 1.5-8.5"/><path d="M8 22h8"/></g></svg><div class="t"><h3 data-lang="en">Pilot: 30 days free, no commitment</h3><h3 data-lang="es">Piloto: 30 días gratis, sin compromiso</h3><p data-lang="en">Week 1 setup, weeks 2 to 4 live with real guests, day 30 you decide. 3 spots on the North Coast.</p><p data-lang="es">Semana 1 configuración, semanas 2 a 4 en vivo con huéspedes reales, día 30 usted decide. 3 plazas en la Costa Norte.</p></div><a class="btn" data-wa href="https://wa.me/18299758857"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span data-lang="en">Apply for a spot</span><span data-lang="es">Solicitar una plaza</span></a></div>
+</div></section>
+<section id="preguntas" class="soft"><div class="wrap">
+<div class="shead"><div><div class="eyebrow"><span class="n">08</span><span data-lang="en">FAQ</span><span data-lang="es">FAQ</span></div><h2 data-lang="en">Questions</h2><h2 data-lang="es">Preguntas frecuentes</h2></div><div></div></div><div class="faq">
+<details><summary><span data-lang="en">Do guests know they're talking to an AI?</span><span data-lang="es">¿El huésped sabe que habla con una IA?</span></summary><p data-lang="en">Yes. Converdino introduces itself as your assistant and hands over to your team whenever the guest asks.</p><p data-lang="es">Sí. Converdino se presenta como su asistente y pasa a su equipo cuando el huésped lo pide.</p></details>
+<details><summary><span data-lang="en">Which languages does it speak?</span><span data-lang="es">¿Qué idiomas habla?</span></summary><p data-lang="en">English, Spanish, German, French, Italian and more. It answers in the language the guest writes in.</p><p data-lang="es">Inglés, español, alemán, francés, italiano y más. Responde en el idioma en que escribe el huésped.</p></details>
+<details><summary><span data-lang="en">Can it take payments or deposits?</span><span data-lang="es">¿Puede cobrar pagos o depósitos?</span></summary><p data-lang="en">It can send your own payment or deposit link. The money goes directly to you, never through us.</p><p data-lang="es">Puede enviar su propio enlace de pago o depósito. El dinero va directamente a usted, nunca a través de nosotros.</p></details>
+<details><summary><span data-lang="en">What if a tour is cancelled because of weather?</span><span data-lang="es">¿Y si un tour se cancela por el clima?</span></summary><p data-lang="en">You tell Converdino once and it informs the booked guests and offers another date, following your rules.</p><p data-lang="es">Usted se lo indica una vez y Converdino informa a los huéspedes reservados y ofrece otra fecha, según sus reglas.</p></details>
+<details><summary><span data-lang="en">Does it use my own WhatsApp number?</span><span data-lang="es">¿Usa mi propio número de WhatsApp?</span></summary><p data-lang="en">Yes, your WhatsApp Business number. On your website the chat shows your company's name.</p><p data-lang="es">Sí, su número de WhatsApp Business. En la web, el chat aparece con el nombre de su empresa.</p></details>
+<details><summary><span data-lang="en">Who is behind Converdino?</span><span data-lang="es">¿Quién está detrás de Converdino?</span></summary><p data-lang="en">Converdino is a service of Ynhald Corp (Orlando, Florida), run on the North Coast by Alexander Zajic from Puerto Plata.</p><p data-lang="es">Converdino es un servicio de Ynhald Corp (Orlando, Florida), operado en la Costa Norte por Alexander Zajic, desde Puerto Plata.</p></details>
+</div></div></section>
+<div class="final soft" style="padding-top:0"><div class="wrap"><div class="fbox">
+<svg width="140" height="129" viewBox="0 0 260 240" aria-hidden="true"><path d="M151 197.4A72 72 0 1 1 151 72.6" fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round"/><path d="M146 60C144 36 166 24 188 28C204 31 210 42 218 48C236 50 246 62 244 76C242 92 226 100 206 100C186 102 164 102 152 94Z" fill="#ffffff"/><circle cx="190" cy="54" r="10" fill="#25D366"/><circle cx="193" cy="55" r="5" fill="#ffffff"/><circle cx="235" cy="64" r="3" fill="#25D366"/><path d="M206 84q14 8 30-3" fill="none" stroke="#25D366" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(68 88) scale(3.95)" fill="none" stroke="#0F6B3B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 11c-2-3-5.5-4-8.5-3 2.5.5 4.5 1.8 5.5 3.5"/><path d="M12 11c2-3 5.5-4 8.5-3-2.5.5-4.5 1.8-5.5 3.5"/><path d="M12 11c-1-3.5-.5-6.5 1.5-8.5"/><path d="M8 22h8"/></g></svg><div><h2 data-lang="en">Your next guest is already typing</h2><h2 data-lang="es">Su próximo huésped ya está escribiendo</h2><p data-lang="en">Try Converdino on WhatsApp or apply for one of the 3 free pilot spots.</p><p data-lang="es">Pruebe Converdino por WhatsApp o solicite una de las 3 plazas del piloto gratuito.</p></div>
+<a class="btn" data-wa href="https://wa.me/18299758857"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span data-lang="en">Try it on WhatsApp</span><span data-lang="es">Probar por WhatsApp</span></a></div></div></div></main>
+<footer><div class="wrap f">
+<div><strong>Converdino</strong> · <span data-lang="en">AI sales assistant for WhatsApp and web · Puerto Plata, DR</span><span data-lang="es">Vendedor con IA para WhatsApp y web · Puerto Plata, RD</span><br>Ynhald Corp · 425 W Colonial Dr Ste 303 #292, Orlando, FL 32804, USA</div>
+<div><a href="https://wa.me/18299758857">WhatsApp +1 829-975-8857</a> · <a href="mailto:azajic@sw-tech.net">azajic@sw-tech.net</a><br><a href="/impressum.html"><span data-lang="en">Legal notice</span><span data-lang="es">Aviso legal</span></a> · <a href="/datenschutz.html"><span data-lang="en">Privacy</span><span data-lang="es">Privacidad</span></a> · <a href="/realestate/"><span data-lang="en">For real estate agencies</span><span data-lang="es">Para inmobiliarias</span></a></div>
+</div></footer>
+<script>(function(){var h=document.documentElement,wa={"en": "Hi, I'm interested in Converdino for my tours", "es": "Hola, me interesa Converdino para mis tours"};function set(l){h.lang=l;document.querySelectorAll("[data-set-lang]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-set-lang")===l)});document.querySelectorAll("a[data-wa]").forEach(function(x){x.href="https://wa.me/18299758857?text="+encodeURIComponent(wa[l])});try{localStorage.setItem("cv-lang",l)}catch(e){}}document.querySelectorAll("[data-set-lang]").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-set-lang"))})});var p=new URLSearchParams(location.search),s=null;try{s=localStorage.getItem("cv-lang")}catch(e){}var l=p.get("lang")||s||"en";if(!wa[l])l="en";set(l);})();</script>
+</body>
+</html>
